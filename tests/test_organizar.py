@@ -1,5 +1,6 @@
 import contextlib
 import io
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -37,6 +38,25 @@ class MainTests(unittest.TestCase):
             code = organizar.main(["carpeta", "--reglas", "no-existe.json"])
         self.assertEqual(code, 1)
         self.assertEqual(output.getvalue(), "Error: No existe el archivo de reglas: no-existe.json\n")
+
+    def run_main(self, *arguments):
+        output, errors = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+            code = organizar.main([str(argument) for argument in arguments])
+        return code, output.getvalue(), errors.getvalue()
+
+    def test_muestra_el_plan_y_no_mueve(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            (folder / "foto.jpg").touch()
+            for extra in ([], ["--aplicar"]):
+                code, output, _ = self.run_main(folder, *extra)
+                self.assertEqual(code, 0)
+                self.assertIn(f"foto.jpg -> {Path('Imagenes', 'foto.jpg')}\n1 archivos por mover, 0 con error.", output)
+                self.assertEqual([path.name for path in folder.iterdir()], ["foto.jpg"])
+
+    def test_una_ruta_mala_da_un_error_sin_traza(self):
+        self.assertEqual(self.run_main("no-existe"), (1, "", "Error: No existe la carpeta: no-existe\n"))
 
 
 if __name__ == "__main__":
