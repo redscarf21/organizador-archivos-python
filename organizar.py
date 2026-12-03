@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from organizador.escaneo import ScanError, build_plan, resolve_folder
 from organizador.reglas import RulesError, load_rules
 
 PROJECT = Path(__file__).resolve().parent
@@ -25,14 +26,37 @@ def build_parser():
     return parser
 
 
+def describe(step, folder):
+    target = step.target.relative_to(folder)
+    if step.problem:
+        return f"ERROR: {step.problem}: {step.source.name}"
+    return f"{step.source.name} -> {target}{' (RENOMBRADO)' if step.renamed else ''}"
+
+
 def main(arguments=None):
+    # Un nombre que la terminal no puede mostrar no debe detener el programa.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
+
     options = build_parser().parse_args(arguments)
+    ignored = [Path(__file__), options.reglas]
+    if options.reporte:
+        ignored.append(options.reporte)
     try:
         rules = load_rules(options.reglas)
-    except RulesError as error:
+        folder = resolve_folder(options.ruta)
+        plan = build_plan(folder, rules, ignored)
+    except (RulesError, ScanError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
-    print(f"Reglas cargadas: {len(rules)} extensiones. El programa todavía no lee ni mueve archivos.")
+
+    for step in plan:
+        print(describe(step, folder))
+    errors = sum(1 for step in plan if step.problem)
+    print(f"{len(plan) - errors} archivos por mover, {errors} con error.")
+    print("No se movió nada: el programa todavía no mueve archivos." if options.aplicar
+          else "Simulación: no se movió nada.")
     return 0
 
 

@@ -6,8 +6,8 @@ This is a student project.
 
 ## Estado
 
-En preparación. Todavía no lee ni mueve archivos.
+En preparación. Muestra el plan, pero todavía no mueve archivos.
 
 ## Requisitos
 
-Python 3. No hay que instalar nada más.
+Python 3.12 o más nuevo. No hay que instalar nada más.
