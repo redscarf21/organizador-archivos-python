@@ -30,5 +30,14 @@ class ParserTests(unittest.TestCase):
             organizar.build_parser().parse_args(["carpeta", "--ap"])
 
 
+class MainTests(unittest.TestCase):
+    def test_un_error_en_las_reglas_no_muestra_la_traza(self):
+        output = io.StringIO()
+        with contextlib.redirect_stderr(output):
+            code = organizar.main(["carpeta", "--reglas", "no-existe.json"])
+        self.assertEqual(code, 1)
+        self.assertEqual(output.getvalue(), "Error: No existe el archivo de reglas: no-existe.json\n")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,8 @@ import argparse
 import sys
 from pathlib import Path
 
+from organizador.reglas import RulesError, load_rules
+
 PROJECT = Path(__file__).resolve().parent
 
 
@@ -24,8 +26,13 @@ def build_parser():
 
 
 def main(arguments=None):
-    build_parser().parse_args(arguments)
-    print("El programa todavía no lee ni mueve archivos.")
+    options = build_parser().parse_args(arguments)
+    try:
+        rules = load_rules(options.reglas)
+    except RulesError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    print(f"Reglas cargadas: {len(rules)} extensiones. El programa todavía no lee ni mueve archivos.")
     return 0
 
 
