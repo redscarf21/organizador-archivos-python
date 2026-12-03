@@ -1,0 +1,11 @@
+{
+  "Imagenes": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".bmp", ".heic"],
+  "Documentos": [".pdf", ".docx", ".doc", ".txt", ".odt", ".md", ".rtf"],
+  "Hojas de calculo": [".xlsx", ".xls", ".csv", ".ods"],
+  "Presentaciones": [".pptx", ".ppt", ".odp"],
+  "Audio": [".mp3", ".wav", ".ogg", ".flac", ".m4a"],
+  "Video": [".mp4", ".mkv", ".avi", ".mov", ".webm"],
+  "Comprimidos": [".zip", ".rar", ".7z", ".tar", ".gz"],
+  "Instaladores": [".exe", ".msi", ".dmg", ".deb"],
+  "Codigo": [".py", ".js", ".html", ".css", ".cs", ".cpp", ".sql", ".json"]
+}
