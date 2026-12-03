@@ -4,10 +4,11 @@
 
 - 2026-12-03: repositorio y archivos iniciales creados.
 - 2026-12-03: fase 0. Estructura y opciones de la línea de comandos. 4 pruebas pasan. Todavía no lee ni mueve archivos.
+- 2026-12-03: fase 1. Reglas leídas y validadas. 21 pruebas pasan en Windows y en Ubuntu, y detectan 24 alteraciones hechas a propósito.
 
 ## Pendiente
 
-- Fase 1: cargar y validar las reglas.
+- Fase 2: escanear y clasificar, sin mover.
 
 ## Decisiones
 
@@ -16,3 +17,4 @@
 - 2026-12-03: prever los conflictos de nombres también en la simulación, para que el plan coincida con lo que hará `--aplicar`.
 - 2026-12-03: rechazar categorías que salgan de la carpeta, como `..` o una ruta absoluta.
 - 2026-12-03: no aceptar abreviaturas de las opciones, para que mover archivos exija escribir `--aplicar` completo.
+- 2026-12-03: rechazar categorías que solo cambian en mayúsculas, porque en Windows serían la misma carpeta.
