@@ -1,0 +1,13 @@
+# Organizador de archivos
+
+A command line tool that sorts the files of a folder into subfolders by type.
+Built with Python and its standard library only. It simulates by default and never overwrites.
+This is a student project.
+
+## Estado
+
+En preparación. Todavía no lee ni mueve archivos.
+
+## Requisitos
+
+Python 3. No hay que instalar nada más.

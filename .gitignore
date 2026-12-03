@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Reportes y registros que genera el programa
+reportes/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
