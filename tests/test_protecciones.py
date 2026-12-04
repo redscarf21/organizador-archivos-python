@@ -59,6 +59,10 @@ class CheckTests(unittest.TestCase):
         self.assertFalse(self.allowed(".secreta", strict))
         self.assertFalse(self.allowed(".secreta/x", strict))
 
+    def test_manda_la_carpeta_marcada_mas_cercana(self):
+        strict = Protections(closed=(self.base / "a/cerrada/abierta/x",), open=(self.base / "a/cerrada/abierta",))
+        self.assertFalse(self.allowed("a/cerrada/abierta/x", strict))
+
     def test_rechaza_las_que_contienen_una_exacta(self):
         strict = Protections(exact=(self.base / "a/cerrada/dentro",))
         self.assertFalse(self.allowed("a", strict))

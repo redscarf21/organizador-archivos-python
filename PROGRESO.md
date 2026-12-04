@@ -8,10 +8,13 @@
 - 2026-12-03: fase 2. Plan calculado sin mover nada. 45 pruebas en Windows y en Ubuntu, con 2 omitidas en cada uno que cubre el otro. 24 alteraciones detectadas entre ambos.
 - 2026-12-03: fase 3. Movimiento sin sobrescribir. 66 pruebas, con 4 omitidas en Windows y 3 en Ubuntu. Probado con `--aplicar` solo en una carpeta de muestra.
 - 2026-12-03: fase 4. Reporte, registro y protecciones. 96 pruebas, con 5 omitidas en cada sistema. 32 alteraciones detectadas entre Windows y Ubuntu.
+- 2026-12-03: fase 5. Carpeta de muestra, README y capturas. 101 pruebas, con 5 omitidas en cada sistema.
 
 ## Pendiente
 
-- Fase 5: muestra, README, capturas y cierre.
+- Que la persona dueña ejecute las pruebas, la simulación y el modo real sobre una muestra.
+- Etiqueta `v1.0.0`.
+- Probar en macOS y abrir el CSV en Excel.
 
 ## Decisiones
 
@@ -28,3 +31,5 @@
 - 2026-12-03: anteponer un apóstrofo en el reporte a los textos que empiezan como fórmula, porque Excel podría ejecutarlos.
 - 2026-12-03: agregar `protecciones.py`, que no estaba en la ficha, y comparar carpetas por su identidad y no por su texto.
 - 2026-12-03: negarse también en la carpeta personal, en `AppData`, en carpetas ocultas y en las que contienen algo protegido.
+- 2026-12-03: en las protecciones manda la carpeta marcada más cercana, para que el proyecto siga protegido aunque esté en la carpeta temporal.
+- 2026-12-03: las capturas muestran la salida real del programa, pasada a imagen con Edge.

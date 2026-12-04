@@ -5,6 +5,7 @@ __pycache__/
 
 # Reportes y registros que genera el programa
 reportes/
+muestra/
 
 # Sistema y editor
 .DS_Store
