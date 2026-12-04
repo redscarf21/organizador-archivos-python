@@ -6,7 +6,7 @@ This is a student project.
 
 ## Estado
 
-En preparación. Muestra el plan, pero todavía no mueve archivos.
+En preparación. Muestra el plan y mueve con `--aplicar`. Faltan el reporte y las protecciones: no lo uses en carpetas importantes.
 
 ## Requisitos
 

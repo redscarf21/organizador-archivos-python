@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from organizador.escaneo import ScanError, build_plan, resolve_folder
+from organizador.movimiento import RENAMED, apply_plan, simulate
 from organizador.reglas import RulesError, load_rules
 
 PROJECT = Path(__file__).resolve().parent
@@ -26,11 +27,12 @@ def build_parser():
     return parser
 
 
-def describe(step, folder):
-    target = step.target.relative_to(folder)
-    if step.problem:
-        return f"ERROR: {step.problem}: {step.source.name}"
-    return f"{step.source.name} -> {target}{' (RENOMBRADO)' if step.renamed else ''}"
+def describe(result, folder):
+    name = result.step.source.name
+    if result.error:
+        return f"ERROR: {result.error}: {name}"
+    note = " (RENOMBRADO)" if result.status == RENAMED else ""
+    return f"{name} -> {result.target.relative_to(folder)}{note}"
 
 
 def main(arguments=None):
@@ -51,12 +53,16 @@ def main(arguments=None):
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
-    for step in plan:
-        print(describe(step, folder))
-    errors = sum(1 for step in plan if step.problem)
-    print(f"{len(plan) - errors} archivos por mover, {errors} con error.")
-    print("No se movió nada: el programa todavía no mueve archivos." if options.aplicar
-          else "Simulación: no se movió nada.")
+    results = apply_plan(plan) if options.aplicar else simulate(plan)
+    for result in results:
+        print(describe(result, folder))
+    errors = sum(1 for result in results if result.error)
+    done = len(results) - errors
+    if options.aplicar:
+        print(f"{done} archivos movidos, {errors} con error.")
+    else:
+        print(f"{done} archivos por mover, {errors} con error.")
+        print("Simulación: no se movió nada. Para mover, agrega --aplicar.")
     return 0
 
 
