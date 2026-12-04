@@ -65,12 +65,16 @@ def check_folder(folder, protections):
     if own in identities(protections.exact):
         raise ProtectedError(f"Esta carpeta está protegida: {folder}")
 
-    inside_open = identities(parents) & identities(protections.open)
-    if not inside_open and identities([folder, *parents]) & identities(protections.closed):
-        raise ProtectedError(f"Es una carpeta del sistema o de un programa: {folder}")
+    # Manda la carpeta marcada más cercana: se sube desde la elegida hasta encontrar una.
+    closed, opened = identities(protections.closed), identities(protections.open)
+    for path in [folder, *parents]:
+        if identity(path) in closed:
+            raise ProtectedError(f"Es una carpeta del sistema o de un programa: {folder}")
+        if path.name.startswith("."):
+            raise ProtectedError(f"Está dentro de una carpeta oculta: {folder}")
+        if path != folder and identity(path) in opened:
+            break
 
     above = [parent for path in protections.closed + protections.exact if path.exists() for parent in path.resolve().parents]
     if own in identities(set(above)):
         raise ProtectedError(f"Contiene carpetas protegidas: {folder}")
-    if any(parent.name.startswith(".") for parent in [folder, *parents]) and not inside_open:
-        raise ProtectedError(f"Está dentro de una carpeta oculta: {folder}")
