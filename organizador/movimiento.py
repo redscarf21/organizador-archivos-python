@@ -26,8 +26,12 @@ class Result:
         return RENAMED if self.target.name != self.step.source.name else OK
 
 
+def simulate_step(step):
+    return Result(step, step.target, moved=False, error=step.problem)
+
+
 def simulate(plan):
-    return [Result(step, step.target, moved=False, error=step.problem) for step in plan]
+    return [simulate_step(step) for step in plan]
 
 
 def apply_plan(plan):

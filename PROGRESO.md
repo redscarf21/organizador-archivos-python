@@ -7,10 +7,11 @@
 - 2026-12-03: fase 1. Reglas leídas y validadas. 21 pruebas pasan en Windows y en Ubuntu, y detectan 24 alteraciones hechas a propósito.
 - 2026-12-03: fase 2. Plan calculado sin mover nada. 45 pruebas en Windows y en Ubuntu, con 2 omitidas en cada uno que cubre el otro. 24 alteraciones detectadas entre ambos.
 - 2026-12-03: fase 3. Movimiento sin sobrescribir. 66 pruebas, con 4 omitidas en Windows y 3 en Ubuntu. Probado con `--aplicar` solo en una carpeta de muestra.
+- 2026-12-03: fase 4. Reporte, registro y protecciones. 96 pruebas, con 5 omitidas en cada sistema. 32 alteraciones detectadas entre Windows y Ubuntu.
 
 ## Pendiente
 
-- Fase 4: reporte, registro y protecciones.
+- Fase 5: muestra, README, capturas y cierre.
 
 ## Decisiones
 
@@ -23,3 +24,7 @@
 - 2026-12-03: marcar con error, sin mover, cuando la carpeta de destino es un enlace o hay un archivo con ese nombre.
 - 2026-12-03: mover con `os.rename` en Windows y con `os.link` y `os.unlink` en otros sistemas, porque ambas formas fallan si el destino existe. `shutil.move` podría reemplazarlo.
 - 2026-12-03: volver a comprobar todo al mover, porque la carpeta puede cambiar después del plan.
+- 2026-12-03: crear el reporte antes de mover, para no mover archivos sin dejar constancia.
+- 2026-12-03: anteponer un apóstrofo en el reporte a los textos que empiezan como fórmula, porque Excel podría ejecutarlos.
+- 2026-12-03: agregar `protecciones.py`, que no estaba en la ficha, y comparar carpetas por su identidad y no por su texto.
+- 2026-12-03: negarse también en la carpeta personal, en `AppData`, en carpetas ocultas y en las que contienen algo protegido.

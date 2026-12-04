@@ -6,7 +6,7 @@ This is a student project.
 
 ## Estado
 
-En preparación. Muestra el plan y mueve con `--aplicar`. Faltan el reporte y las protecciones: no lo uses en carpetas importantes.
+En preparación. Muestra el plan y mueve con `--aplicar`. Deja un reporte CSV y se niega a trabajar en carpetas del sistema.
 
 ## Requisitos
 
