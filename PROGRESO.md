@@ -9,11 +9,10 @@
 - 2026-12-03: fase 3. Movimiento sin sobrescribir. 66 pruebas, con 4 omitidas en Windows y 3 en Ubuntu. Probado con `--aplicar` solo en una carpeta de muestra.
 - 2026-12-03: fase 4. Reporte, registro y protecciones. 96 pruebas, con 5 omitidas en cada sistema. 32 alteraciones detectadas entre Windows y Ubuntu.
 - 2026-12-03: fase 5. Carpeta de muestra, README y capturas. 101 pruebas, con 5 omitidas en cada sistema.
+- 2026-12-03: Pull Requests 1 a 6 fusionados. La persona dueña dio el proyecto por terminado y se creó la etiqueta `v1.0.0` en `803c05d`.
 
 ## Pendiente
 
-- Que la persona dueña ejecute las pruebas, la simulación y el modo real sobre una muestra.
-- Etiqueta `v1.0.0`.
 - Probar en macOS y abrir el CSV en Excel.
 
 ## Decisiones
