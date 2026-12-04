@@ -45,15 +45,26 @@ class MainTests(unittest.TestCase):
             code = organizar.main([str(argument) for argument in arguments])
         return code, output.getvalue(), errors.getvalue()
 
-    def test_muestra_el_plan_y_no_mueve(self):
+    def test_sin_aplicar_muestra_el_plan_y_no_mueve(self):
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)
             (folder / "foto.jpg").touch()
-            for extra in ([], ["--aplicar"]):
-                code, output, _ = self.run_main(folder, *extra)
-                self.assertEqual(code, 0)
-                self.assertIn(f"foto.jpg -> {Path('Imagenes', 'foto.jpg')}\n1 archivos por mover, 0 con error.", output)
-                self.assertEqual([path.name for path in folder.iterdir()], ["foto.jpg"])
+            code, output, _ = self.run_main(folder)
+            self.assertEqual(code, 0)
+            self.assertIn(f"foto.jpg -> {Path('Imagenes', 'foto.jpg')}\n1 archivos por mover, 0 con error.", output)
+            self.assertIn("no se movió nada", output)
+            self.assertEqual([path.name for path in folder.iterdir()], ["foto.jpg"])
+
+    def test_con_aplicar_mueve(self):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            (folder / "foto.jpg").touch()
+            code, output, _ = self.run_main(folder, "--aplicar")
+            self.assertEqual(code, 0)
+            self.assertIn("1 archivos movidos, 0 con error.", output)
+            self.assertNotIn("Simulación", output)
+            self.assertTrue((folder / "Imagenes" / "foto.jpg").is_file())
+            self.assertFalse((folder / "foto.jpg").exists())
 
     def test_una_ruta_mala_da_un_error_sin_traza(self):
         self.assertEqual(self.run_main("no-existe"), (1, "", "Error: No existe la carpeta: no-existe\n"))

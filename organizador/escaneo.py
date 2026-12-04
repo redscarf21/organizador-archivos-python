@@ -78,16 +78,26 @@ def is_candidate(entry):
     return not attributes & HIDDEN_ATTRIBUTES
 
 
+def check_target(directory):
+    """Devuelve el problema que impide usar la carpeta de destino, o un texto vacío."""
+    if directory.is_symlink() or directory.is_junction():
+        return f"«{directory.name}» es un enlace y llevaría el archivo a otro lugar"
+    if directory.exists() and not directory.is_dir():
+        return f"ya existe un archivo llamado «{directory.name}»"
+    return ""
+
+
+def taken_names(directory):
+    return {name_key(name) for name in os.listdir(directory)} if directory.exists() else set()
+
+
 def read_target(directory):
     """Devuelve los nombres ocupados en la carpeta de destino y el problema, si no se puede usar."""
-    if directory.is_symlink() or directory.is_junction():
-        return set(), f"«{directory.name}» es un enlace y llevaría el archivo a otro lugar"
-    if not directory.exists():
-        return set(), ""
-    if not directory.is_dir():
-        return set(), f"ya existe un archivo llamado «{directory.name}»"
+    problem = check_target(directory)
+    if problem:
+        return set(), problem
     try:
-        return {name_key(name) for name in os.listdir(directory)}, ""
+        return taken_names(directory), ""
     except OSError:
         return set(), f"no se puede leer la carpeta «{directory.name}»"
 
